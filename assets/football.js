@@ -21,7 +21,7 @@
   if(list){
     var cards = Array.prototype.slice.call(list.children);
     var q = document.getElementById("f-q"), dec = document.getElementById("f-dec"), opp = document.getElementById("f-opp");
-    var film = document.getElementById("f-film"), story = document.getElementById("f-story");
+    var film = document.getElementById("f-film"), story = document.getElementById("f-story"), disp = document.getElementById("f-disp");
     var count = document.getElementById("sb-count"), more = document.getElementById("sb-more");
     var segBtns = Array.prototype.slice.call(document.querySelectorAll(".seg button"));
     var res = "", PAGE = 48, limit = PAGE;
@@ -34,7 +34,8 @@
           (!opp.value || c.getAttribute("data-opp") === opp.value) &&
           (!res || c.getAttribute("data-res") === res) &&
           (!film.checked || c.getAttribute("data-film") === "1") &&
-          (!story.checked || c.getAttribute("data-story") === "1");
+          (!story.checked || c.getAttribute("data-story") === "1") &&
+          (!disp || !disp.checked || c.getAttribute("data-disp") === "1");
         if(ok){ n++; }
         var vis = ok && n <= limit;
         c.hidden = !vis;
@@ -43,7 +44,7 @@
       count.textContent = n === 1 ? "1 game" : (shown < n ? "Showing " + shown + " of " + n + " games" : n + " games");
       more.hidden = shown >= n;
     }
-    [q, dec, opp, film, story].forEach(function(el){ el.addEventListener(el === q ? "input" : "change", function(){ apply(true); }); });
+    [q, dec, opp, film, story, disp].filter(Boolean).forEach(function(el){ el.addEventListener(el === q ? "input" : "change", function(){ apply(true); }); });
     segBtns.forEach(function(b){ b.addEventListener("click", function(){
       res = b.getAttribute("data-res");
       segBtns.forEach(function(x){ x.setAttribute("aria-pressed", x === b ? "true" : "false"); });

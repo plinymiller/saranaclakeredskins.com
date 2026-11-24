@@ -10,10 +10,12 @@ from datetime import date as _date
 from html import escape as _esc
 from pathlib import Path
 
+from clippings import season_strip
+
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "src" / "football_data"
 OUT = ROOT / "football"
-UNVERIFIED = {"auto-ocr", "probable", "derived"}
+UNVERIFIED = {"auto-ocr", "probable", "derived", "compiled"}
 COACHES_SRC = "https://wiki.historicsaranaclake.org/index.php/Football"
 # Varsity head football coaches, from the Historic Saranac Lake wiki's Football page table.
 COACHES = [("1923", "1924", "Russell Sackett"), ("1925", "1936", "Ken Wilson"), ("1937", "1939", "Art Mahoney"),
@@ -67,10 +69,36 @@ def score(g) -> str:
 
 
 def unv(g) -> str:
-    if g.get("confidence") in UNVERIFIED and has_score(g):
-        return ('<span class="unv" title="Score read by machine from an old scoreboard list, or from a single '
-                'secondary source. Not yet checked by hand.">unverified</span>')
-    return ""
+    out = ""
+    if g.get("confidence") == "compiled" and has_score(g):
+        out = ('<span class="unv" title="Score from compiled league records (compiler unknown). '
+               'Not yet checked against a newspaper.">unverified</span>')
+    elif g.get("confidence") in UNVERIFIED and has_score(g):
+        out = ('<span class="unv" title="Score read by machine from an old scoreboard list, or from a single '
+               'secondary source. Not yet checked by hand.">unverified</span>')
+    if g.get("disputed"):
+        out += f'<span class="disp" title="Sources disagree on the {E(" and ".join(g["disputed"]["fields"]))}">disputed</span>'
+    return out
+
+
+def _vscore(v) -> str:
+    sc = f'{v["score_slhs"]}&ndash;{v["score_opp"]}' if v.get("score_slhs") is not None and v.get("score_opp") is not None else "score not listed"
+    return f'{ {"W": "Win", "L": "Loss", "T": "Tie"}.get(v.get("result"), "Result unknown") } {sc}'
+
+
+def disputed_html(g) -> str:
+    d = g.get("disputed")
+    if not d:
+        return ""
+    fields = " and ".join(d["fields"])
+    rows = "".join(f'<tr><th scope="row">{E(v["label"])}</th><td>{_vscore(v)}</td><td>{fmt_date({"date": v.get("date")}) if v.get("date") else "Not listed"}</td><td>{E(v.get("source"))}</td></tr>'
+                   for v in d["versions"])
+    lead = ("The compiled league records list this game twice, once in each team&rsquo;s schedule, and the two disagree."
+            if d.get("kind") == "internal" else "Our earlier research and the compiled league records disagree about this game.")
+    return (f'<div class="note conflict disputed"><strong>Disputed {E(fields)}</strong><p>{lead} We show every version until a newspaper settles it. '
+            f'The score at the top is the first version below.</p>'
+            f'<div class="tbl"><table class="vers"><thead><tr><th scope="col">Version</th><th scope="col">Result</th><th scope="col">Date</th><th scope="col">Source</th></tr></thead><tbody>{rows}</tbody></table></div>'
+            f'<p class="fine">Have a clipping that settles it? Use the contact link below.</p></div>')
 
 
 def res_badge(g) -> str:
@@ -227,7 +255,7 @@ def build(g: dict) -> None:
         return f"{y}.html"
 
     def page(title, desc, body, crumbs=None):
-        chrome = up(head(title, desc)).replace("</head>", '<link rel="stylesheet" href="../assets/football.css?v=2">\n</head>')
+        chrome = up(head(title, desc)).replace("</head>", '<link rel="stylesheet" href="../assets/football.css?v=3">\n<link rel="stylesheet" href="../assets/clippings.css?v=1">\n</head>')
         crumb = ""
         if crumbs:
             crumb = '<nav class="crumbs" aria-label="Breadcrumb">' + ' <span aria-hidden="true">/</span> '.join(crumbs) + "</nav>"
@@ -236,7 +264,7 @@ def build(g: dict) -> None:
 {crumb}
 {body}
 {up(footer())}
-<script src="../assets/football.js?v=1" defer></script>
+<script src="../assets/football.js?v=2" defer></script>
 </body>
 </html>
 """
@@ -289,6 +317,8 @@ def build(g: dict) -> None:
             conf_note = ""
             if x.get("confidence") == "film-title":
                 conf_note = '<p class="fine">Score taken from the uploader&rsquo;s film title.</p>'
+            elif x.get("confidence") == "compiled" and has_score(x):
+                conf_note = '<p class="fine"><span class="unv">unverified</span> This score comes from compiled league records (compiler unknown) and has not yet been checked against a newspaper. Corrections welcome.</p>'
             elif x.get("confidence") in UNVERIFIED and has_score(x):
                 conf_note = '<p class="fine"><span class="unv">unverified</span> This score was read by machine from an old newspaper scoreboard, or comes from a single secondary source. Corrections welcome.</p>'
             elif x.get("confidence") == "partial":
@@ -302,6 +332,7 @@ def build(g: dict) -> None:
     {f'<p class="headline">&ldquo;{E(x["headline"])}&rdquo;</p>' if x.get("headline") else ""}
   </header>
   {conf_note}
+  {disputed_html(x)}
   {notes_html(x.get("notes"))}
   {f'<section class="g-films"><h2 class="h2">Game film</h2>{films}</section>' if films else contact_slot(MAIL, y, compact=True)}
   {f'<section class="g-stories"><h2 class="h2">Write-ups</h2>{arts}</section>' if arts else ""}
@@ -310,6 +341,11 @@ def build(g: dict) -> None:
 </article>
 </main>"""
             title = f"{y} Saranac Lake vs {x['opponent']}" + (f" ({x['score_slhs']}-{x['score_opp']})" if has_score(x) else "")
+            if x.get("merged_from"):
+                old = gfile({"id": x["merged_from"]})
+                write(old, f'<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Moved</title><meta name="robots" content="noindex">'
+                           f'<link rel="canonical" href="{gfile(x)}"><meta http-equiv="refresh" content="0; url={gfile(x)}"></head>'
+                           f'<body><p>This game now lives at <a href="{gfile(x)}">{y} {ha(x)} {E(x["opponent"])}</a>.</p></body></html>')
             write(gfile(x), page(f"{title} | Football | Saranac Lake Redskins",
                                  f"Saranac Lake High School football, {y}: {('final ' + str(x['score_slhs']) + '-' + str(x['score_opp'])) if has_score(x) else 'game'} {ha(x)} {x['opponent']}. Score, write-ups, film and sources.",
                                  body, [C, f'<a href="{sfile(y)}">{y}</a>', f'<span aria-current="page">{ha(x)} {E(x["opponent"])}</span>']))
@@ -365,6 +401,7 @@ def build(g: dict) -> None:
   {f'<section><h2 class="h2">Season notes</h2><ul class="facts">{facts}</ul></section>' if facts else ""}
   {f'<p class="game-notes">{E(s["notes"])}</p>' if s.get("notes") else ""}
   <section><h2 class="h2">Games</h2>{f'<ul class="games">{"".join(game_row(x) for x in gs)}</ul>' if gs else '<p class="empty">No games found for this season yet.</p>'}</section>
+  {season_strip(y)}
   {f'<section><h2 class="h2">More film</h2><div class="films">{more_films}</div></section>' if more_films else ""}
   {contact_slot(MAIL, y)}
   {f'<section><h2 class="h2">Roster</h2>{"".join(rosters)}</section>' if rosters else ""}
@@ -417,7 +454,7 @@ def build(g: dict) -> None:
         fl = bool(game_vids.get(x["id"]))
         st = bool(game_arts.get(x["id"]))
         q = f'{x["season"]} {x["opponent"]} {x.get("headline") or ""}'.lower()
-        cards.append(f'<li class="gc" data-dec="{(x["season"]//10)*10}" data-opp="{E(x["opponent"])}" data-res="{x.get("result") or "U"}" data-film="{int(fl)}" data-story="{int(st)}" data-q="{E(q)}">'
+        cards.append(f'<li class="gc" data-dec="{(x["season"]//10)*10}" data-opp="{E(x["opponent"])}" data-res="{x.get("result") or "U"}" data-film="{int(fl)}" data-story="{int(st)}" data-disp="{int(bool(x.get('disputed')))}" data-q="{E(q)}">'
                      f'<a href="{gfile(x)}" class="gcard">{res_badge(x)}<span class="gc-main"><span class="gc-yr">{x["season"]} &middot; {fmt_date(x) if x.get("date") else "Date unknown"}</span>'
                      f'<span class="gc-opp">{ha(x)} {E(x["opponent"])}</span></span><span class="gc-sc">{score(x)}{unv(x)}'
                      f'{"<span class=" + chr(34) + "ic film" + chr(34) + ">Film</span>" if fl else ""}{"<span class=" + chr(34) + "ic wr" + chr(34) + ">Story</span>" if st else ""}</span></a></li>')
@@ -465,7 +502,7 @@ def build(g: dict) -> None:
 </section>
 
 <section id="scoreboard" class="sb" aria-labelledby="sb-h">
-  <div class="rail-h"><h2 class="h2" id="sb-h">Scoreboard</h2><span>{len(G)} games, {n_scored} with final scores. <span class="unv">unverified</span> marks scores not yet checked by hand.</span></div>
+  <div class="rail-h"><h2 class="h2" id="sb-h">Scoreboard</h2><span>{len(G)} games, {n_scored} with final scores. <span class="unv">unverified</span> marks scores not yet checked by hand. <span class="disp">disputed</span> marks games where sources disagree.</span></div>
   <form class="filters" role="search" onsubmit="return false">
     <label class="f-q"><span class="sr-only">Search</span><input type="search" id="f-q" placeholder="Search opponent or year" autocomplete="off"></label>
     <label><span class="sr-only">Decade</span><select id="f-dec"><option value="">All decades</option>{dec_opts}</select></label>
@@ -473,6 +510,7 @@ def build(g: dict) -> None:
     <div class="seg" role="group" aria-label="Result"><button type="button" data-res="" aria-pressed="true">All</button><button type="button" data-res="W" aria-pressed="false">Wins</button><button type="button" data-res="L" aria-pressed="false">Losses</button><button type="button" data-res="T" aria-pressed="false">Ties</button></div>
     <label class="tog"><input type="checkbox" id="f-film"> Has film</label>
     <label class="tog"><input type="checkbox" id="f-story"> Has story</label>
+    <label class="tog"><input type="checkbox" id="f-disp"> Disputed</label>
   </form>
   <p class="sb-count" id="sb-count" aria-live="polite">{len(G)} games</p>
   <ul class="gcards" id="gcards">{"".join(cards)}</ul>
@@ -492,6 +530,7 @@ def build(g: dict) -> None:
 <section id="coaches"><div class="rail-h"><h2 class="h2">Head coaches</h2><span>Varsity head coaches since 1923</span></div>
 {coaches_html(sfile)}</section>
 <section class="more-links"><a class="teaser" href="players.html"><span class="label">People</span><strong>Players and coaches</strong><span class="teaser-text">{sum(1 for p in P if not any("coach" in x.lower() for x in p.get("positions") or []))} player bios, plus every varsity head coach since 1923.</span></a>
+<a class="teaser" href="../clippings.html"><span class="label">Clippings</span><strong>In the papers</strong><span class="teaser-text">All-Northern and All-NAC teams from old newspapers, with zoomable scans and typed-out text.</span></a>
 <a class="teaser" href="credits.html"><span class="label">Credits</span><strong>Sources and credits</strong><span class="teaser-text">Where every score, story and film comes from, and how we handle copyright.</span></a></section>
 </div>
 </main>
@@ -544,16 +583,23 @@ def build(g: dict) -> None:
 <p><a href="https://wiki.historicsaranaclake.org/index.php/Football" target="_blank" rel="noopener">Historic Saranac Lake</a>&rsquo;s wiki was our richest source: its Football page, player and coach biographies, transcribed newspaper clippings, the Coogan scrapbooks, and scans of the Canaras yearbooks. Every game, roster and bio drawn from it links back to the page it came from. Yearbook photos published before 1931 are public domain and are shown here. Later photos stay on the wiki, and we link to them with credit.</p></section>
 <section><h2 class="h2">NYS Historic Newspapers</h2>
 <p>Scores and stories from 1923 to the 2000s were found in the digitized papers at <a href="https://nyshistoricnewspapers.org/" target="_blank" rel="noopener">NYS Historic Newspapers</a>, a project of the Northern New York Library Network and the New York State Library. Many scores were read by machine (OCR) from small-type scoreboard lists. Those carry an <span class="unv">unverified</span> tag until someone checks them by hand.</p></section>
+<section><h2 class="h2">Compiled league records</h2>
+<p>About {sum(1 for x in G if any(s_.get("compiled") for s_ in x.get("sources") or []))} games come from, or are backed up by, a set of season-by-season league schedule and results sheets covering 1903 to 2026 (Northern League and Section X, CVL and CVAC, Section VII). We don&rsquo;t know who compiled them. If you do, please tell us so we can thank them. The sheets cite the Plattsburgh Daily Press, Press-Republican, Watertown Daily Times, Ogdensburg Journal, Massena Observer, Syracuse Herald and Syracuse Post-Standard. Scores that come only from these sheets carry an <span class="unv">unverified</span> tag until checked against a newspaper.</p>
+<p>When the sheets and our earlier research disagree, or the sheets disagree with themselves, the game is marked <span class="disp">disputed</span> and its page shows every version with its source.</p></section>
+<section><h2 class="h2">Newspaper clippings</h2>
+<p>The <a href="../clippings.html">clippings archive</a> holds scans of All-Northern and All-NAC teams from 1937 to 1977, mostly from the Ogdensburg Journal and the Massena Observer. Each scan is credited to its paper, and the text is typed out. The honors they list appear on each season page as candidates until confirmed.</p></section>
 <section><h2 class="h2">Newspapers</h2><ul class="cols">{"".join(f"<li>{E(p)}</li>" for p in sorted(papers))}</ul></section>
 <section><h2 class="h2">Game film</h2><p>Films play through YouTube&rsquo;s privacy-enhanced player and remain the property of their uploaders. Thank you to:</p>
 <ul class="cols">{"".join(f"<li>{E(c)} ({n} film{'s' if n != 1 else ''})</li>" for c, n in chans.most_common())}</ul></section>
 <section><h2 class="h2">How we handle copyright</h2>
 <ul class="facts"><li>Articles and yearbook pages published before 1931 are in the US public domain, and we show their full text.</li>
 <li>For anything newer we give a short summary, at most one brief quote, and a link to the original.</li>
-<li>Newspaper and wiki photos published after 1930 are linked, not copied, and credited to their source.</li></ul></section>
+<li>Newspaper and wiki photos published after 1930 are linked, not copied, and credited to their source.</li>
+<li>Clippings in the <a href="../clippings.html">clippings archive</a> come from personal scrapbooks. We show them cropped to the story about our teams, at reading size, credited to the paper, for non-commercial school history. A rights holder can have any clipping removed by emailing {CONTACT}.</li></ul></section>
 <section><h2 class="h2">How to read the data</h2>
 <ul class="facts"><li><span class="unv">unverified</span>: a score read by machine from an old scoreboard list, or found in only one secondary source.</li>
 <li><strong>Sources disagree</strong>: when two sources give different facts, we show both instead of picking one.</li>
+<li><span class="disp">disputed</span>: a game whose score, result or date differs between sources. The game page lists each version and where it came from.</li>
 <li>Where a season record is marked &ldquo;in games found so far&rdquo;, some games from that year are still missing.</li></ul></section>
 <section><h2 class="h2">Corrections and contributions</h2>
 <p>Have film, a program, a roster, a yearbook or photos? Spot a wrong score? <a href="{MAIL}">Contact us</a> at {CONTACT}.</p></section>

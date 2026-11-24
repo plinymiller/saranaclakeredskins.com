@@ -87,13 +87,19 @@ NAV = [
         ("football/index.html", "Football: The Film Room", "Every game since 1923, with film"),
         ("football/index.html#scoreboard", "Football scoreboard", "Scores and newspaper write-ups"),
         ("football/players.html", "Football players", "Rosters, captains and honors"),
+        ("clippings.html", "Newspaper clippings", "All-star teams and stories, by class year"),
     ]),
     ("arts", "arts.html", "Arts", None),
+    ("music", "music.html", "Music", [
+        ("music.html", "The band, on film", "Songs cut from parades, concerts and games"),
+        ("music/fred-baker.html", "Fred Baker, band director", "Saranac Lake band director 1972 to 1997"),
+        ("music.html#add-names", "Name the players", "Tell us who was in the band"),
+    ]),
     ("memoriam", "in-memoriam.html", "In Memoriam", None),
     ("shop", "shop.html", "Shop", None),
     ("contact", "contact.html", "Contact Us", None),
 ]
-GROUP = {"football": "sports", "alumni": "classes", "classes-year": "classes"}
+GROUP = {"football": "sports", "clippings": "sports", "alumni": "classes", "classes-year": "classes"}
 
 
 def header(current: str | None = None, extra: str = "", home: bool = False) -> str:
@@ -347,6 +353,11 @@ def classes_page() -> str:
 """
 
 
+def _class_strip(year: int) -> str:
+    from clippings import class_strip
+    return class_strip(year)
+
+
 def class_page(year: int) -> str:
     mark = year_mark(year)
     yy = year % 100 if year >= 1960 else year
@@ -355,7 +366,7 @@ def class_page(year: int) -> str:
     return head(
         f"Class of {year} | Saranac Lake Redskins",
         f"Saranac Lake High School Class of {year}. Sign in for your class bulletin board, the classmate directory and reunion news.",
-    ) + f"""<body>
+    ).replace("</head>", '<link rel="stylesheet" href="assets/clippings.css?v=1">\n</head>' if _class_strip(year) else "</head>") + f"""<body>
 {header("classes-year")}
 <main id="main" class="wrap">
   <section class="desk" id="viewOut">
@@ -429,6 +440,7 @@ def class_page(year: int) -> str:
       </form>
     </div>
   </section>
+  {_class_strip(year)}
 </main>
 {footer()}
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
@@ -794,6 +806,8 @@ def main() -> None:
     write("404.html", not_found_page())
     from football import build as build_football
     build_football(globals())
+    from clippings import build as build_clippings
+    build_clippings(globals())
     from alumni import build as build_alumni
     build_alumni(globals())
     for y in range(FIRST, LAST + 1):
