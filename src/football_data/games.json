@@ -1009,10 +1009,10 @@
     "opponent": "Canton",
     "home_away": "unknown",
     "score_slhs": 25,
-    "score_opp": 6,
+    "score_opp": 0,
     "result": "W",
     "game_type": "regular",
-    "confidence": "confirmed",
+    "confidence": "compiled",
     "sources": [
       {
         "paper": "Historic Saranac Lake Wiki — 1930 Canaras",
@@ -1029,7 +1029,7 @@
         "compiled": true
       }
     ],
-    "notes": "From the 1930 Canaras season record (won 5, lost 1, tied 2; 99-71).",
+    "notes": "From the 1930 Canaras season record (won 5, lost 1, tied 2; 99-71). Source: 1929 Section VII Football.docx; site previously listed W 25-6.",
     "headline": null,
     "wiki_deep": true,
     "id": "1929-021",
@@ -1038,29 +1038,13 @@
     "articles": [
       "w1929-canaras"
     ],
-    "disputed": {
-      "fields": [
-        "score"
-      ],
-      "versions": [
-        {
-          "label": "Earlier research on this site",
-          "result": "W",
-          "score_slhs": 25,
-          "score_opp": 6,
-          "date": null,
-          "source": "Historic Saranac Lake Wiki — 1930 Canaras"
-        },
-        {
-          "label": "Compiled league records (compiler unknown)",
-          "result": "W",
-          "score_slhs": 25,
-          "score_opp": 0,
-          "date": null,
-          "source": "1929 Section VII Football"
-        }
-      ],
-      "kind": "site-vs-compiled"
+    "superseded_site": {
+      "result": "W",
+      "score_slhs": 25,
+      "score_opp": 6,
+      "date": null,
+      "note": "Source: 1929 Section VII Football.docx; site previously listed W 25-6.",
+      "source_file": "1929 Section VII Football.docx"
     }
   },
   {
@@ -1659,7 +1643,7 @@
   },
   {
     "season": 1932,
-    "date": "1932-10-15",
+    "date": "1932-10-08",
     "date_estimated": false,
     "opponent": "Tupper Lake",
     "home_away": "home",
@@ -1681,7 +1665,7 @@
         "compiled": true
       }
     ],
-    "notes": "First league contest",
+    "notes": "First league contest Source: 1932 Football Schedule.docx; site previously listed the date as 1932-10-15.",
     "headline": null,
     "id": "1932-029",
     "videos": [],
@@ -1689,29 +1673,13 @@
     "articles": [
       "a1932-canaras"
     ],
-    "disputed": {
-      "fields": [
-        "date"
-      ],
-      "versions": [
-        {
-          "label": "Earlier research on this site",
-          "result": "W",
-          "score_slhs": 20,
-          "score_opp": 0,
-          "date": "1932-10-15",
-          "source": "Historic Saranac Lake Wiki — Football"
-        },
-        {
-          "label": "Compiled league records (compiler unknown): Tupper Lake's schedule",
-          "result": "W",
-          "score_slhs": 20,
-          "score_opp": 0,
-          "date": "1932-10-08",
-          "source": "1932 Football Schedule"
-        }
-      ],
-      "kind": "site-vs-compiled"
+    "superseded_site": {
+      "result": "W",
+      "score_slhs": 20,
+      "score_opp": 0,
+      "date": "1932-10-15",
+      "note": "Source: 1932 Football Schedule.docx; site previously listed the date as 1932-10-15.",
+      "source_file": "1932 Football Schedule.docx"
     }
   },
   {
@@ -1782,15 +1750,15 @@
   },
   {
     "season": 1932,
-    "date": "1932-10-28",
+    "date": "1932-10-29",
     "date_estimated": false,
     "opponent": "Potsdam",
     "home_away": "home",
     "score_slhs": 0,
-    "score_opp": 7,
+    "score_opp": 6,
     "result": "L",
     "game_type": "regular",
-    "confidence": "confirmed",
+    "confidence": "compiled",
     "sources": [
       {
         "paper": "Historic Saranac Lake Wiki — Football",
@@ -1804,7 +1772,7 @@
         "compiled": true
       }
     ],
-    "notes": "Arranged in place of a championship game",
+    "notes": "Arranged in place of a championship game Source: 1932 Football Schedule.docx; site previously listed L 0-7 on 1932-10-28.",
     "headline": null,
     "id": "1932-031",
     "videos": [],
@@ -1812,30 +1780,13 @@
     "articles": [
       "a1932-canaras"
     ],
-    "disputed": {
-      "fields": [
-        "score",
-        "date"
-      ],
-      "versions": [
-        {
-          "label": "Earlier research on this site",
-          "result": "L",
-          "score_slhs": 0,
-          "score_opp": 7,
-          "date": "1932-10-28",
-          "source": "Historic Saranac Lake Wiki — Football"
-        },
-        {
-          "label": "Compiled league records (compiler unknown)",
-          "result": "L",
-          "score_slhs": 0,
-          "score_opp": 6,
-          "date": "1932-10-29",
-          "source": "1932 Football Schedule"
-        }
-      ],
-      "kind": "site-vs-compiled"
+    "superseded_site": {
+      "result": "L",
+      "score_slhs": 0,
+      "score_opp": 7,
+      "date": "1932-10-28",
+      "note": "Source: 1932 Football Schedule.docx; site previously listed L 0-7 on 1932-10-28.",
+      "source_file": "1932 Football Schedule.docx"
     }
   },
   {
@@ -2686,10 +2637,10 @@
     "opponent": "Malone (Franklin Academy)",
     "home_away": "unknown",
     "score_slhs": 19,
-    "score_opp": 6,
+    "score_opp": 7,
     "result": "W",
     "game_type": "regular",
-    "confidence": "confirmed",
+    "confidence": "compiled",
     "sources": [
       {
         "paper": "Historic Saranac Lake Wiki — Football",
@@ -2703,7 +2654,7 @@
         "compiled": true
       }
     ],
-    "notes": "Season opener",
+    "notes": "Season opener Source: 1937 Section X Football.docx; site previously listed W 19-6 (no date).",
     "headline": null,
     "id": "1937-041",
     "videos": [],
@@ -2711,29 +2662,13 @@
     "articles": [
       "w1937-canaras"
     ],
-    "disputed": {
-      "fields": [
-        "score"
-      ],
-      "versions": [
-        {
-          "label": "Earlier research on this site",
-          "result": "W",
-          "score_slhs": 19,
-          "score_opp": 6,
-          "date": null,
-          "source": "Historic Saranac Lake Wiki — Football"
-        },
-        {
-          "label": "Compiled league records (compiler unknown)",
-          "result": "W",
-          "score_slhs": 19,
-          "score_opp": 7,
-          "date": "1937-09-25",
-          "source": "1937 Section X Football"
-        }
-      ],
-      "kind": "site-vs-compiled"
+    "superseded_site": {
+      "result": "W",
+      "score_slhs": 19,
+      "score_opp": 6,
+      "date": null,
+      "note": "Source: 1937 Section X Football.docx; site previously listed W 19-6 (no date).",
+      "source_file": "1937 Section X Football.docx"
     }
   },
   {
@@ -2949,63 +2884,6 @@
   },
   {
     "season": 1938,
-    "date": "1938-09-24",
-    "date_estimated": false,
-    "opponent": "Tupper Lake",
-    "home_away": "home",
-    "score_slhs": 6,
-    "score_opp": 0,
-    "result": "W",
-    "game_type": "regular",
-    "confidence": "confirmed",
-    "sources": [
-      {
-        "paper": "Ogdensburg Journal",
-        "date": "1938-10-05",
-        "headline": null,
-        "url": "https://nyshistoricnewspapers.org/?a=d&d=oj19381005-01.1.6",
-        "via": "NYS Historic Newspapers (OCR)"
-      },
-      {
-        "paper": "Compiled league records (compiler unknown)",
-        "note": "Listed in: 1938 Section X Football",
-        "via": "Scores and Articles collection (league schedule and results sheets)",
-        "compiled": true
-      }
-    ],
-    "notes": null,
-    "headline": null,
-    "id": "1938-043",
-    "videos": [],
-    "raw_film": [],
-    "articles": [],
-    "disputed": {
-      "fields": [
-        "score"
-      ],
-      "versions": [
-        {
-          "label": "Earlier research on this site",
-          "result": "W",
-          "score_slhs": 6,
-          "score_opp": 0,
-          "date": null,
-          "source": "Ogdensburg Journal (1938-10-05)"
-        },
-        {
-          "label": "Compiled league records (compiler unknown): Tupper Lake's schedule",
-          "result": "W",
-          "score_slhs": 7,
-          "score_opp": 0,
-          "date": "1938-09-24",
-          "source": "1938 Section X Football"
-        }
-      ],
-      "kind": "site-vs-compiled"
-    }
-  },
-  {
-    "season": 1938,
     "date": "1938-10-01",
     "date_estimated": false,
     "opponent": "Potsdam",
@@ -3091,8 +2969,117 @@
   },
   {
     "season": 1938,
-    "date": "1938-10-22",
+    "date": "1938-10-29",
     "date_estimated": false,
+    "opponent": "Gouverneur",
+    "home_away": "home",
+    "score_slhs": null,
+    "score_opp": null,
+    "result": "W",
+    "game_type": "regular",
+    "confidence": "partial",
+    "sources": [
+      {
+        "paper": "Compiled league records (compiler unknown)",
+        "note": "Listed in: 1938 Section X Football",
+        "via": "Scores and Articles collection (league schedule and results sheets)",
+        "compiled": true
+      }
+    ],
+    "notes": "League game.",
+    "headline": null,
+    "id": "1938-c051",
+    "videos": [],
+    "raw_film": [],
+    "articles": []
+  },
+  {
+    "season": 1938,
+    "date": "1938-11-05",
+    "date_estimated": false,
+    "opponent": "Malone (Franklin Academy)",
+    "home_away": "home",
+    "score_slhs": 6,
+    "score_opp": 14,
+    "result": "L",
+    "game_type": "regular",
+    "confidence": "compiled",
+    "sources": [
+      {
+        "paper": "Compiled league records (compiler unknown)",
+        "note": "Listed in: 1938 Section X Football",
+        "via": "Scores and Articles collection (league schedule and results sheets)",
+        "compiled": true
+      }
+    ],
+    "notes": "League game.",
+    "headline": null,
+    "id": "1938-c052",
+    "videos": [],
+    "raw_film": [],
+    "articles": []
+  },
+  {
+    "season": 1938,
+    "date": null,
+    "date_estimated": true,
+    "opponent": "Tupper Lake",
+    "home_away": "home",
+    "score_slhs": 6,
+    "score_opp": 0,
+    "result": "W",
+    "game_type": "regular",
+    "confidence": "confirmed",
+    "sources": [
+      {
+        "paper": "Ogdensburg Journal",
+        "date": "1938-10-05",
+        "headline": null,
+        "url": "https://nyshistoricnewspapers.org/?a=d&d=oj19381005-01.1.6",
+        "via": "NYS Historic Newspapers (OCR)"
+      },
+      {
+        "paper": "Compiled league records (compiler unknown)",
+        "note": "Listed in: 1938 Section X Football",
+        "via": "Scores and Articles collection (league schedule and results sheets)",
+        "compiled": true
+      }
+    ],
+    "notes": null,
+    "headline": null,
+    "id": "1938-043",
+    "videos": [],
+    "raw_film": [],
+    "articles": [],
+    "disputed": {
+      "fields": [
+        "score"
+      ],
+      "versions": [
+        {
+          "label": "Earlier research on this site",
+          "result": "W",
+          "score_slhs": 6,
+          "score_opp": 0,
+          "date": null,
+          "source": "Ogdensburg Journal (1938-10-05)"
+        },
+        {
+          "label": "Compiled league records (compiler unknown): Tupper Lake's schedule",
+          "result": "W",
+          "score_slhs": 7,
+          "score_opp": 0,
+          "date": "1938-09-24",
+          "source": "1938 Section X Football"
+        }
+      ],
+      "kind": "site-vs-compiled"
+    }
+  },
+  {
+    "season": 1938,
+    "date": null,
+    "date_estimated": true,
     "opponent": "Massena",
     "home_away": "home",
     "score_slhs": 6,
@@ -3146,58 +3133,6 @@
       ],
       "kind": "site-vs-compiled"
     }
-  },
-  {
-    "season": 1938,
-    "date": "1938-10-29",
-    "date_estimated": false,
-    "opponent": "Gouverneur",
-    "home_away": "home",
-    "score_slhs": null,
-    "score_opp": null,
-    "result": "W",
-    "game_type": "regular",
-    "confidence": "partial",
-    "sources": [
-      {
-        "paper": "Compiled league records (compiler unknown)",
-        "note": "Listed in: 1938 Section X Football",
-        "via": "Scores and Articles collection (league schedule and results sheets)",
-        "compiled": true
-      }
-    ],
-    "notes": "League game.",
-    "headline": null,
-    "id": "1938-c051",
-    "videos": [],
-    "raw_film": [],
-    "articles": []
-  },
-  {
-    "season": 1938,
-    "date": "1938-11-05",
-    "date_estimated": false,
-    "opponent": "Malone (Franklin Academy)",
-    "home_away": "home",
-    "score_slhs": 6,
-    "score_opp": 14,
-    "result": "L",
-    "game_type": "regular",
-    "confidence": "compiled",
-    "sources": [
-      {
-        "paper": "Compiled league records (compiler unknown)",
-        "note": "Listed in: 1938 Section X Football",
-        "via": "Scores and Articles collection (league schedule and results sheets)",
-        "compiled": true
-      }
-    ],
-    "notes": "League game.",
-    "headline": null,
-    "id": "1938-c052",
-    "videos": [],
-    "raw_film": [],
-    "articles": []
   },
   {
     "season": 1939,
@@ -3586,63 +3521,6 @@
   },
   {
     "season": 1941,
-    "date": "1941-09-20",
-    "date_estimated": false,
-    "opponent": "Ogdensburg Free Academy",
-    "home_away": "away",
-    "score_slhs": 0,
-    "score_opp": 26,
-    "result": "L",
-    "game_type": "regular",
-    "confidence": "confirmed",
-    "sources": [
-      {
-        "paper": "Ogdensburg Journal",
-        "date": "1941-10-30",
-        "headline": null,
-        "url": "https://nyshistoricnewspapers.org/?a=d&d=oj19411030-01.1.4",
-        "via": "NYS Historic Newspapers (OCR)"
-      },
-      {
-        "paper": "Compiled league records (compiler unknown)",
-        "note": "Listed in: 1941 Section X Football",
-        "via": "Scores and Articles collection (league schedule and results sheets)",
-        "compiled": true
-      }
-    ],
-    "notes": null,
-    "headline": null,
-    "id": "1941-050",
-    "videos": [],
-    "raw_film": [],
-    "articles": [],
-    "disputed": {
-      "fields": [
-        "score"
-      ],
-      "versions": [
-        {
-          "label": "Earlier research on this site",
-          "result": "L",
-          "score_slhs": 0,
-          "score_opp": 26,
-          "date": null,
-          "source": "Ogdensburg Journal (1941-10-30)"
-        },
-        {
-          "label": "Compiled league records (compiler unknown): Ogdensburg's schedule",
-          "result": "L",
-          "score_slhs": 6,
-          "score_opp": 7,
-          "date": "1941-09-20",
-          "source": "1941 Section X Football"
-        }
-      ],
-      "kind": "site-vs-compiled"
-    }
-  },
-  {
-    "season": 1941,
     "date": "1941-09-27",
     "date_estimated": false,
     "opponent": "Massena",
@@ -3805,6 +3683,63 @@
     "articles": []
   },
   {
+    "season": 1941,
+    "date": null,
+    "date_estimated": true,
+    "opponent": "Ogdensburg Free Academy",
+    "home_away": "away",
+    "score_slhs": 0,
+    "score_opp": 26,
+    "result": "L",
+    "game_type": "regular",
+    "confidence": "confirmed",
+    "sources": [
+      {
+        "paper": "Ogdensburg Journal",
+        "date": "1941-10-30",
+        "headline": null,
+        "url": "https://nyshistoricnewspapers.org/?a=d&d=oj19411030-01.1.4",
+        "via": "NYS Historic Newspapers (OCR)"
+      },
+      {
+        "paper": "Compiled league records (compiler unknown)",
+        "note": "Listed in: 1941 Section X Football",
+        "via": "Scores and Articles collection (league schedule and results sheets)",
+        "compiled": true
+      }
+    ],
+    "notes": null,
+    "headline": null,
+    "id": "1941-050",
+    "videos": [],
+    "raw_film": [],
+    "articles": [],
+    "disputed": {
+      "fields": [
+        "score"
+      ],
+      "versions": [
+        {
+          "label": "Earlier research on this site",
+          "result": "L",
+          "score_slhs": 0,
+          "score_opp": 26,
+          "date": null,
+          "source": "Ogdensburg Journal (1941-10-30)"
+        },
+        {
+          "label": "Compiled league records (compiler unknown): Ogdensburg's schedule",
+          "result": "L",
+          "score_slhs": 6,
+          "score_opp": 7,
+          "date": "1941-09-20",
+          "source": "1941 Section X Football"
+        }
+      ],
+      "kind": "site-vs-compiled"
+    }
+  },
+  {
     "season": 1942,
     "date": "1942-10-03",
     "date_estimated": false,
@@ -3829,63 +3764,6 @@
     "videos": [],
     "raw_film": [],
     "articles": []
-  },
-  {
-    "season": 1942,
-    "date": "1942-10-10",
-    "date_estimated": false,
-    "opponent": "Massena",
-    "home_away": "away",
-    "score_slhs": 19,
-    "score_opp": 32,
-    "result": "L",
-    "game_type": "regular",
-    "confidence": "confirmed",
-    "sources": [
-      {
-        "paper": "The Massena Observer",
-        "date": "1942-10-13",
-        "headline": "McHugh Scores 25 Points in Raiders' 32 to 19 Victory Over Saranac Lake",
-        "url": "https://nyshistoricnewspapers.org/?a=d&d=tmo19421013-01.1.4",
-        "via": "NYS Historic Newspapers (OCR)"
-      },
-      {
-        "paper": "Compiled league records (compiler unknown)",
-        "note": "Listed in: 1942 Section X Football",
-        "via": "Scores and Articles collection (league schedule and results sheets)",
-        "compiled": true
-      }
-    ],
-    "notes": null,
-    "headline": null,
-    "id": "1942-051",
-    "videos": [],
-    "raw_film": [],
-    "articles": [],
-    "disputed": {
-      "fields": [
-        "score"
-      ],
-      "versions": [
-        {
-          "label": "Earlier research on this site",
-          "result": "L",
-          "score_slhs": 19,
-          "score_opp": 32,
-          "date": null,
-          "source": "The Massena Observer (1942-10-13)"
-        },
-        {
-          "label": "Compiled league records (compiler unknown): Massena's schedule",
-          "result": "L",
-          "score_slhs": 19,
-          "score_opp": 39,
-          "date": "1942-10-10",
-          "source": "1942 Section X Football"
-        }
-      ],
-      "kind": "site-vs-compiled"
-    }
   },
   {
     "season": 1942,
@@ -3938,6 +3816,63 @@
     "videos": [],
     "raw_film": [],
     "articles": []
+  },
+  {
+    "season": 1942,
+    "date": null,
+    "date_estimated": true,
+    "opponent": "Massena",
+    "home_away": "away",
+    "score_slhs": 19,
+    "score_opp": 32,
+    "result": "L",
+    "game_type": "regular",
+    "confidence": "confirmed",
+    "sources": [
+      {
+        "paper": "The Massena Observer",
+        "date": "1942-10-13",
+        "headline": "McHugh Scores 25 Points in Raiders' 32 to 19 Victory Over Saranac Lake",
+        "url": "https://nyshistoricnewspapers.org/?a=d&d=tmo19421013-01.1.4",
+        "via": "NYS Historic Newspapers (OCR)"
+      },
+      {
+        "paper": "Compiled league records (compiler unknown)",
+        "note": "Listed in: 1942 Section X Football",
+        "via": "Scores and Articles collection (league schedule and results sheets)",
+        "compiled": true
+      }
+    ],
+    "notes": null,
+    "headline": null,
+    "id": "1942-051",
+    "videos": [],
+    "raw_film": [],
+    "articles": [],
+    "disputed": {
+      "fields": [
+        "score"
+      ],
+      "versions": [
+        {
+          "label": "Earlier research on this site",
+          "result": "L",
+          "score_slhs": 19,
+          "score_opp": 32,
+          "date": null,
+          "source": "The Massena Observer (1942-10-13)"
+        },
+        {
+          "label": "Compiled league records (compiler unknown): Massena's schedule",
+          "result": "L",
+          "score_slhs": 19,
+          "score_opp": 39,
+          "date": "1942-10-10",
+          "source": "1942 Section X Football"
+        }
+      ],
+      "kind": "site-vs-compiled"
+    }
   },
   {
     "season": 1943,
@@ -5162,64 +5097,6 @@
   },
   {
     "season": 1949,
-    "date": "1949-10-08",
-    "date_estimated": false,
-    "opponent": "Malone (Franklin Academy)",
-    "home_away": "home",
-    "score_slhs": 7,
-    "score_opp": 12,
-    "result": "L",
-    "game_type": "regular",
-    "confidence": "probable",
-    "sources": [
-      {
-        "paper": "Ogdensburg Journal",
-        "date": "1949-10-07",
-        "headline": null,
-        "url": "https://nyshistoricnewspapers.org/?a=d&d=oj19491007-01.1.8",
-        "via": "NYS Historic Newspapers (OCR)"
-      },
-      {
-        "paper": "Compiled league records (compiler unknown)",
-        "note": "Listed in: 1949 Section X Football",
-        "via": "Scores and Articles collection (league schedule and results sheets)",
-        "compiled": true
-      }
-    ],
-    "notes": "From a scores list",
-    "headline": null,
-    "id": "1949-064",
-    "videos": [],
-    "raw_film": [],
-    "articles": [],
-    "disputed": {
-      "fields": [
-        "result",
-        "score"
-      ],
-      "versions": [
-        {
-          "label": "Earlier research on this site",
-          "result": "L",
-          "score_slhs": 7,
-          "score_opp": 12,
-          "date": null,
-          "source": "Ogdensburg Journal (1949-10-07)"
-        },
-        {
-          "label": "Compiled league records (compiler unknown): Malone's schedule",
-          "result": "W",
-          "score_slhs": 44,
-          "score_opp": 19,
-          "date": "1949-10-08",
-          "source": "1949 Section X Football"
-        }
-      ],
-      "kind": "site-vs-compiled"
-    }
-  },
-  {
-    "season": 1949,
     "date": "1949-10-15",
     "date_estimated": false,
     "opponent": "Massena",
@@ -5359,34 +5236,34 @@
     "articles": []
   },
   {
-    "season": 1950,
-    "date": "1950-09-23",
-    "date_estimated": false,
-    "opponent": "Canton",
-    "home_away": "unknown",
-    "score_slhs": 13,
-    "score_opp": 25,
+    "season": 1949,
+    "date": null,
+    "date_estimated": true,
+    "opponent": "Malone (Franklin Academy)",
+    "home_away": "home",
+    "score_slhs": 7,
+    "score_opp": 12,
     "result": "L",
     "game_type": "regular",
     "confidence": "probable",
     "sources": [
       {
         "paper": "Ogdensburg Journal",
-        "date": "1950-10-30",
+        "date": "1949-10-07",
         "headline": null,
-        "url": "https://nyshistoricnewspapers.org/?a=d&d=oj19501030-01.1.4",
+        "url": "https://nyshistoricnewspapers.org/?a=d&d=oj19491007-01.1.8",
         "via": "NYS Historic Newspapers (OCR)"
       },
       {
         "paper": "Compiled league records (compiler unknown)",
-        "note": "Listed in: 1950 Section X Football",
+        "note": "Listed in: 1949 Section X Football",
         "via": "Scores and Articles collection (league schedule and results sheets)",
         "compiled": true
       }
     ],
-    "notes": null,
+    "notes": "From a scores list",
     "headline": null,
-    "id": "1950-068",
+    "id": "1949-064",
     "videos": [],
     "raw_film": [],
     "articles": [],
@@ -5399,18 +5276,18 @@
         {
           "label": "Earlier research on this site",
           "result": "L",
-          "score_slhs": 13,
-          "score_opp": 25,
+          "score_slhs": 7,
+          "score_opp": 12,
           "date": null,
-          "source": "Ogdensburg Journal (1950-10-30)"
+          "source": "Ogdensburg Journal (1949-10-07)"
         },
         {
-          "label": "Compiled league records (compiler unknown): Canton's schedule",
-          "result": "T",
-          "score_slhs": 6,
-          "score_opp": 6,
-          "date": "1950-09-23",
-          "source": "1950 Section X Football"
+          "label": "Compiled league records (compiler unknown): Malone's schedule",
+          "result": "W",
+          "score_slhs": 44,
+          "score_opp": 19,
+          "date": "1949-10-08",
+          "source": "1949 Section X Football"
         }
       ],
       "kind": "site-vs-compiled"
@@ -5467,64 +5344,6 @@
     "videos": [],
     "raw_film": [],
     "articles": []
-  },
-  {
-    "season": 1950,
-    "date": "1950-10-14",
-    "date_estimated": false,
-    "opponent": "Tupper Lake",
-    "home_away": "away",
-    "score_slhs": 14,
-    "score_opp": 0,
-    "result": "W",
-    "game_type": "regular",
-    "confidence": "probable",
-    "sources": [
-      {
-        "paper": "Ogdensburg Journal",
-        "date": "1950-09-25",
-        "headline": null,
-        "url": "https://nyshistoricnewspapers.org/?a=d&d=oj19500925-01.1.4",
-        "via": "NYS Historic Newspapers (OCR)"
-      },
-      {
-        "paper": "Compiled league records (compiler unknown)",
-        "note": "Listed in: 1950 Section X Football",
-        "via": "Scores and Articles collection (league schedule and results sheets)",
-        "compiled": true
-      }
-    ],
-    "notes": null,
-    "headline": null,
-    "id": "1950-066",
-    "videos": [],
-    "raw_film": [],
-    "articles": [],
-    "disputed": {
-      "fields": [
-        "result",
-        "score"
-      ],
-      "versions": [
-        {
-          "label": "Earlier research on this site",
-          "result": "W",
-          "score_slhs": 14,
-          "score_opp": 0,
-          "date": null,
-          "source": "Ogdensburg Journal (1950-09-25)"
-        },
-        {
-          "label": "Compiled league records (compiler unknown): Tupper Lake's schedule",
-          "result": "L",
-          "score_slhs": 0,
-          "score_opp": 41,
-          "date": "1950-10-14",
-          "source": "1950 Section X Football"
-        }
-      ],
-      "kind": "site-vs-compiled"
-    }
   },
   {
     "season": 1950,
@@ -5619,6 +5438,122 @@
     "articles": []
   },
   {
+    "season": 1950,
+    "date": null,
+    "date_estimated": true,
+    "opponent": "Tupper Lake",
+    "home_away": "away",
+    "score_slhs": 14,
+    "score_opp": 0,
+    "result": "W",
+    "game_type": "regular",
+    "confidence": "probable",
+    "sources": [
+      {
+        "paper": "Ogdensburg Journal",
+        "date": "1950-09-25",
+        "headline": null,
+        "url": "https://nyshistoricnewspapers.org/?a=d&d=oj19500925-01.1.4",
+        "via": "NYS Historic Newspapers (OCR)"
+      },
+      {
+        "paper": "Compiled league records (compiler unknown)",
+        "note": "Listed in: 1950 Section X Football",
+        "via": "Scores and Articles collection (league schedule and results sheets)",
+        "compiled": true
+      }
+    ],
+    "notes": null,
+    "headline": null,
+    "id": "1950-066",
+    "videos": [],
+    "raw_film": [],
+    "articles": [],
+    "disputed": {
+      "fields": [
+        "result",
+        "score"
+      ],
+      "versions": [
+        {
+          "label": "Earlier research on this site",
+          "result": "W",
+          "score_slhs": 14,
+          "score_opp": 0,
+          "date": null,
+          "source": "Ogdensburg Journal (1950-09-25)"
+        },
+        {
+          "label": "Compiled league records (compiler unknown): Tupper Lake's schedule",
+          "result": "L",
+          "score_slhs": 0,
+          "score_opp": 41,
+          "date": "1950-10-14",
+          "source": "1950 Section X Football"
+        }
+      ],
+      "kind": "site-vs-compiled"
+    }
+  },
+  {
+    "season": 1950,
+    "date": null,
+    "date_estimated": true,
+    "opponent": "Canton",
+    "home_away": "unknown",
+    "score_slhs": 13,
+    "score_opp": 25,
+    "result": "L",
+    "game_type": "regular",
+    "confidence": "probable",
+    "sources": [
+      {
+        "paper": "Ogdensburg Journal",
+        "date": "1950-10-30",
+        "headline": null,
+        "url": "https://nyshistoricnewspapers.org/?a=d&d=oj19501030-01.1.4",
+        "via": "NYS Historic Newspapers (OCR)"
+      },
+      {
+        "paper": "Compiled league records (compiler unknown)",
+        "note": "Listed in: 1950 Section X Football",
+        "via": "Scores and Articles collection (league schedule and results sheets)",
+        "compiled": true
+      }
+    ],
+    "notes": null,
+    "headline": null,
+    "id": "1950-068",
+    "videos": [],
+    "raw_film": [],
+    "articles": [],
+    "disputed": {
+      "fields": [
+        "result",
+        "score"
+      ],
+      "versions": [
+        {
+          "label": "Earlier research on this site",
+          "result": "L",
+          "score_slhs": 13,
+          "score_opp": 25,
+          "date": null,
+          "source": "Ogdensburg Journal (1950-10-30)"
+        },
+        {
+          "label": "Compiled league records (compiler unknown): Canton's schedule",
+          "result": "T",
+          "score_slhs": 6,
+          "score_opp": 6,
+          "date": "1950-09-23",
+          "source": "1950 Section X Football"
+        }
+      ],
+      "kind": "site-vs-compiled"
+    }
+  },
+  {
     "season": 1951,
     "date": "1951-09-22",
     "date_estimated": false,
@@ -5702,63 +5637,6 @@
     "videos": [],
     "raw_film": [],
     "articles": []
-  },
-  {
-    "season": 1951,
-    "date": "1951-10-13",
-    "date_estimated": false,
-    "opponent": "Potsdam",
-    "home_away": "home",
-    "score_slhs": 6,
-    "score_opp": 20,
-    "result": "L",
-    "game_type": "regular",
-    "confidence": "confirmed",
-    "sources": [
-      {
-        "paper": "Courier and Freeman",
-        "date": "1951-11-08",
-        "headline": null,
-        "url": "https://nyshistoricnewspapers.org/?a=d&d=caf19511108-01.1.5",
-        "via": "NYS Historic Newspapers (OCR)"
-      },
-      {
-        "paper": "Compiled league records (compiler unknown)",
-        "note": "Listed in: 1951 Section X Football",
-        "via": "Scores and Articles collection (league schedule and results sheets)",
-        "compiled": true
-      }
-    ],
-    "notes": null,
-    "headline": null,
-    "id": "1951-071",
-    "videos": [],
-    "raw_film": [],
-    "articles": [],
-    "disputed": {
-      "fields": [
-        "score"
-      ],
-      "versions": [
-        {
-          "label": "Earlier research on this site",
-          "result": "L",
-          "score_slhs": 6,
-          "score_opp": 20,
-          "date": null,
-          "source": "Courier and Freeman (1951-11-08)"
-        },
-        {
-          "label": "Compiled league records (compiler unknown)",
-          "result": "L",
-          "score_slhs": 0,
-          "score_opp": 26,
-          "date": "1951-10-13",
-          "source": "1951 Section X Football"
-        }
-      ],
-      "kind": "site-vs-compiled"
-    }
   },
   {
     "season": 1951,
@@ -5859,6 +5737,63 @@
         }
       ],
       "kind": "internal"
+    }
+  },
+  {
+    "season": 1951,
+    "date": null,
+    "date_estimated": true,
+    "opponent": "Potsdam",
+    "home_away": "home",
+    "score_slhs": 6,
+    "score_opp": 20,
+    "result": "L",
+    "game_type": "regular",
+    "confidence": "confirmed",
+    "sources": [
+      {
+        "paper": "Courier and Freeman",
+        "date": "1951-11-08",
+        "headline": null,
+        "url": "https://nyshistoricnewspapers.org/?a=d&d=caf19511108-01.1.5",
+        "via": "NYS Historic Newspapers (OCR)"
+      },
+      {
+        "paper": "Compiled league records (compiler unknown)",
+        "note": "Listed in: 1951 Section X Football",
+        "via": "Scores and Articles collection (league schedule and results sheets)",
+        "compiled": true
+      }
+    ],
+    "notes": null,
+    "headline": null,
+    "id": "1951-071",
+    "videos": [],
+    "raw_film": [],
+    "articles": [],
+    "disputed": {
+      "fields": [
+        "score"
+      ],
+      "versions": [
+        {
+          "label": "Earlier research on this site",
+          "result": "L",
+          "score_slhs": 6,
+          "score_opp": 20,
+          "date": null,
+          "source": "Courier and Freeman (1951-11-08)"
+        },
+        {
+          "label": "Compiled league records (compiler unknown)",
+          "result": "L",
+          "score_slhs": 0,
+          "score_opp": 26,
+          "date": "1951-10-13",
+          "source": "1951 Section X Football"
+        }
+      ],
+      "kind": "site-vs-compiled"
     }
   },
   {
@@ -7043,8 +6978,8 @@
   },
   {
     "season": 1958,
-    "date": "1958-09-20",
-    "date_estimated": false,
+    "date": "1958-09-13",
+    "date_estimated": true,
     "opponent": "Malone (Franklin Academy)",
     "home_away": "away",
     "score_slhs": 0,
@@ -7235,7 +7170,7 @@
   {
     "season": 1958,
     "date": "1958-10-25",
-    "date_estimated": false,
+    "date_estimated": true,
     "opponent": "Gouverneur",
     "home_away": "away",
     "score_slhs": 0,
@@ -8122,7 +8057,7 @@
   },
   {
     "season": 1963,
-    "date": "1963-09-14",
+    "date": "1963-09-21",
     "date_estimated": false,
     "opponent": "St. Lawrence Central",
     "home_away": "home",
@@ -8144,35 +8079,19 @@
         "compiled": true
       }
     ],
-    "notes": "First game on the new field; Bruce Goetz 2 TDs, Pete MacIntyre interception return TD, George Swentusky TD",
+    "notes": "First game on the new field; Bruce Goetz 2 TDs, Pete MacIntyre interception return TD, George Swentusky TD Source: 1963 Section X Football.docx; site previously listed the date as 1963-09-14.",
     "headline": null,
     "id": "1963-088",
     "videos": [],
     "raw_film": [],
     "articles": [],
-    "disputed": {
-      "fields": [
-        "date"
-      ],
-      "versions": [
-        {
-          "label": "Earlier research on this site",
-          "result": "W",
-          "score_slhs": 26,
-          "score_opp": 0,
-          "date": "1963-09-14",
-          "source": "Historic Saranac Lake Wiki — Football"
-        },
-        {
-          "label": "Compiled league records (compiler unknown): St. Lawrence's schedule",
-          "result": "W",
-          "score_slhs": 26,
-          "score_opp": 0,
-          "date": "1963-09-21",
-          "source": "1963 Section X Football"
-        }
-      ],
-      "kind": "site-vs-compiled"
+    "superseded_site": {
+      "result": "W",
+      "score_slhs": 26,
+      "score_opp": 0,
+      "date": "1963-09-14",
+      "note": "Source: 1963 Section X Football.docx; site previously listed the date as 1963-09-14.",
+      "source_file": "1963 Section X Football.docx"
     }
   },
   {
@@ -12073,64 +11992,6 @@
   },
   {
     "season": 1978,
-    "date": "1978-10-14",
-    "date_estimated": false,
-    "opponent": "St. Lawrence Central",
-    "home_away": "away",
-    "score_slhs": 0,
-    "score_opp": 0,
-    "result": "T",
-    "game_type": "regular",
-    "confidence": "probable",
-    "sources": [
-      {
-        "paper": "Adirondack Daily Enterprise",
-        "date": "1978-10-27",
-        "page": 9,
-        "headline": null,
-        "url": "https://nyshistoricnewspapers.org/?a=d&d=ade19781027-01.1.9",
-        "via": "NYS Historic Newspapers (OCR)"
-      },
-      {
-        "paper": "Compiled league records (compiler unknown)",
-        "note": "Listed in: 1978 Section X Football",
-        "via": "Scores and Articles collection (league schedule and results sheets)",
-        "compiled": true
-      }
-    ],
-    "notes": "Described as a scoreless tie that threatened the unbeaten streak",
-    "headline": null,
-    "id": "1978-156",
-    "videos": [],
-    "raw_film": [],
-    "articles": [],
-    "disputed": {
-      "fields": [
-        "score"
-      ],
-      "versions": [
-        {
-          "label": "Earlier research on this site",
-          "result": "T",
-          "score_slhs": 0,
-          "score_opp": 0,
-          "date": null,
-          "source": "Adirondack Daily Enterprise (1978-10-27)"
-        },
-        {
-          "label": "Compiled league records (compiler unknown): St. Lawrence's schedule",
-          "result": "T",
-          "score_slhs": 6,
-          "score_opp": 6,
-          "date": "1978-10-14",
-          "source": "1978 Section X Football"
-        }
-      ],
-      "kind": "site-vs-compiled"
-    }
-  },
-  {
-    "season": 1978,
     "date": "1978-10-21",
     "date_estimated": false,
     "opponent": "Carthage",
@@ -12223,6 +12084,64 @@
     "videos": [],
     "raw_film": [],
     "articles": []
+  },
+  {
+    "season": 1978,
+    "date": null,
+    "date_estimated": true,
+    "opponent": "St. Lawrence Central",
+    "home_away": "away",
+    "score_slhs": 0,
+    "score_opp": 0,
+    "result": "T",
+    "game_type": "regular",
+    "confidence": "probable",
+    "sources": [
+      {
+        "paper": "Adirondack Daily Enterprise",
+        "date": "1978-10-27",
+        "page": 9,
+        "headline": null,
+        "url": "https://nyshistoricnewspapers.org/?a=d&d=ade19781027-01.1.9",
+        "via": "NYS Historic Newspapers (OCR)"
+      },
+      {
+        "paper": "Compiled league records (compiler unknown)",
+        "note": "Listed in: 1978 Section X Football",
+        "via": "Scores and Articles collection (league schedule and results sheets)",
+        "compiled": true
+      }
+    ],
+    "notes": "Described as a scoreless tie that threatened the unbeaten streak",
+    "headline": null,
+    "id": "1978-156",
+    "videos": [],
+    "raw_film": [],
+    "articles": [],
+    "disputed": {
+      "fields": [
+        "score"
+      ],
+      "versions": [
+        {
+          "label": "Earlier research on this site",
+          "result": "T",
+          "score_slhs": 0,
+          "score_opp": 0,
+          "date": null,
+          "source": "Adirondack Daily Enterprise (1978-10-27)"
+        },
+        {
+          "label": "Compiled league records (compiler unknown): St. Lawrence's schedule",
+          "result": "T",
+          "score_slhs": 6,
+          "score_opp": 6,
+          "date": "1978-10-14",
+          "source": "1978 Section X Football"
+        }
+      ],
+      "kind": "site-vs-compiled"
+    }
   },
   {
     "season": 1979,
@@ -15671,7 +15590,7 @@
   {
     "season": 1989,
     "date": "1989-11-04",
-    "date_estimated": false,
+    "date_estimated": true,
     "opponent": "Peru",
     "home_away": "away",
     "score_slhs": 28,
@@ -15924,7 +15843,7 @@
   {
     "season": 1990,
     "date": "1990-10-13",
-    "date_estimated": false,
+    "date_estimated": true,
     "opponent": "Tupper Lake",
     "home_away": "away",
     "score_slhs": 14,
@@ -16695,7 +16614,7 @@
   {
     "season": 1992,
     "date": "1992-10-24",
-    "date_estimated": false,
+    "date_estimated": true,
     "opponent": "Seton Catholic",
     "home_away": "home",
     "score_slhs": 13,
@@ -17111,8 +17030,8 @@
   },
   {
     "season": 1993,
-    "date": "1993-10-22",
-    "date_estimated": false,
+    "date": "1993-10-23",
+    "date_estimated": true,
     "opponent": "Plattsburgh",
     "home_away": "away",
     "score_slhs": 33,
@@ -17550,7 +17469,7 @@
   {
     "season": 1994,
     "date": "1994-10-29",
-    "date_estimated": false,
+    "date_estimated": true,
     "opponent": "Tupper Lake",
     "home_away": "away",
     "score_slhs": 10,
@@ -18624,71 +18543,6 @@
   },
   {
     "season": 1997,
-    "date": "1997-10-04",
-    "date_estimated": false,
-    "opponent": "Moriah",
-    "home_away": "home",
-    "score_slhs": 48,
-    "score_opp": 0,
-    "result": "W",
-    "game_type": "regular",
-    "confidence": "auto-ocr",
-    "sources": [
-      {
-        "paper": "Adirondack Daily Enterprise",
-        "date": "1997-11-17",
-        "page": 11,
-        "headline": "Weekend Results (auto-parsed)",
-        "url": "https://nyshistoricnewspapers.org/?a=d&d=ade19971117-01.1.11",
-        "via": "NYS Historic Newspapers (OCR)"
-      },
-      {
-        "paper": "Compiled league records (compiler unknown)",
-        "note": "Listed in: 1997 CVAC Football Schedule",
-        "via": "Scores and Articles collection (league schedule and results sheets)",
-        "compiled": true
-      }
-    ],
-    "notes": "Auto-parsed from an OCR scoreboard list; not hand-verified. Date = Saturday before the report (estimated)",
-    "headline": null,
-    "id": "1997-287",
-    "videos": [
-      {
-        "youtube_id": "mGOI9puZKZA",
-        "title": "1997 Moriah-Saranac Lake 2nd half",
-        "channel": "VinnyXwolf",
-        "url": "https://www.youtube.com/watch?v=mGOI9puZKZA"
-      }
-    ],
-    "raw_film": [],
-    "articles": [],
-    "disputed": {
-      "fields": [
-        "score"
-      ],
-      "versions": [
-        {
-          "label": "Earlier research on this site",
-          "result": "W",
-          "score_slhs": 48,
-          "score_opp": 0,
-          "date": "1997-11-15",
-          "source": "Adirondack Daily Enterprise (1997-11-17)"
-        },
-        {
-          "label": "Compiled league records (compiler unknown): Moriah's schedule",
-          "result": "W",
-          "score_slhs": 49,
-          "score_opp": 0,
-          "date": "1997-10-04",
-          "source": "1997 CVAC Football Schedule"
-        }
-      ],
-      "kind": "site-vs-compiled"
-    }
-  },
-  {
-    "season": 1997,
     "date": "1997-10-11",
     "date_estimated": false,
     "opponent": "Peru",
@@ -18846,6 +18700,71 @@
     "videos": [],
     "raw_film": [],
     "articles": []
+  },
+  {
+    "season": 1997,
+    "date": "1997-11-15",
+    "date_estimated": true,
+    "opponent": "Moriah",
+    "home_away": "home",
+    "score_slhs": 48,
+    "score_opp": 0,
+    "result": "W",
+    "game_type": "regular",
+    "confidence": "auto-ocr",
+    "sources": [
+      {
+        "paper": "Adirondack Daily Enterprise",
+        "date": "1997-11-17",
+        "page": 11,
+        "headline": "Weekend Results (auto-parsed)",
+        "url": "https://nyshistoricnewspapers.org/?a=d&d=ade19971117-01.1.11",
+        "via": "NYS Historic Newspapers (OCR)"
+      },
+      {
+        "paper": "Compiled league records (compiler unknown)",
+        "note": "Listed in: 1997 CVAC Football Schedule",
+        "via": "Scores and Articles collection (league schedule and results sheets)",
+        "compiled": true
+      }
+    ],
+    "notes": "Auto-parsed from an OCR scoreboard list; not hand-verified. Date = Saturday before the report (estimated)",
+    "headline": null,
+    "id": "1997-287",
+    "videos": [
+      {
+        "youtube_id": "mGOI9puZKZA",
+        "title": "1997 Moriah-Saranac Lake 2nd half",
+        "channel": "VinnyXwolf",
+        "url": "https://www.youtube.com/watch?v=mGOI9puZKZA"
+      }
+    ],
+    "raw_film": [],
+    "articles": [],
+    "disputed": {
+      "fields": [
+        "score"
+      ],
+      "versions": [
+        {
+          "label": "Earlier research on this site",
+          "result": "W",
+          "score_slhs": 48,
+          "score_opp": 0,
+          "date": "1997-11-15",
+          "source": "Adirondack Daily Enterprise (1997-11-17)"
+        },
+        {
+          "label": "Compiled league records (compiler unknown): Moriah's schedule",
+          "result": "W",
+          "score_slhs": 49,
+          "score_opp": 0,
+          "date": "1997-10-04",
+          "source": "1997 CVAC Football Schedule"
+        }
+      ],
+      "kind": "site-vs-compiled"
+    }
   },
   {
     "season": 1997,

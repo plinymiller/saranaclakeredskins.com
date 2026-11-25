@@ -101,6 +101,13 @@ def disputed_html(g) -> str:
             f'<p class="fine">Have a clipping that settles it? Use the contact link below.</p></div>')
 
 
+def superseded_html(g) -> str:
+    s = g.get("superseded_site")
+    if not s or not s.get("note"):
+        return ""
+    return f'<p class="fine">{E(s["note"])}</p>'
+
+
 def res_badge(g) -> str:
     r = g.get("result")
     if not r:
@@ -332,8 +339,8 @@ def build(g: dict) -> None:
     {f'<p class="headline">&ldquo;{E(x["headline"])}&rdquo;</p>' if x.get("headline") else ""}
   </header>
   {conf_note}
-  {disputed_html(x)}
-  {notes_html(x.get("notes"))}
+  {disputed_html(x)}{superseded_html(x)}
+  {notes_html((x.get("notes") or "").replace((x.get("superseded_site") or {}).get("note") or "", "").strip())}
   {f'<section class="g-films"><h2 class="h2">Game film</h2>{films}</section>' if films else contact_slot(MAIL, y, compact=True)}
   {f'<section class="g-stories"><h2 class="h2">Write-ups</h2>{arts}</section>' if arts else ""}
   <section class="g-sources"><h2 class="h2">Sources</h2><ul class="srcs">{"".join(src_html(s) for s in x.get("sources") or [])}</ul></section>
@@ -585,7 +592,7 @@ def build(g: dict) -> None:
 <p>Scores and stories from 1923 to the 2000s were found in the digitized papers at <a href="https://nyshistoricnewspapers.org/" target="_blank" rel="noopener">NYS Historic Newspapers</a>, a project of the Northern New York Library Network and the New York State Library. Many scores were read by machine (OCR) from small-type scoreboard lists. Those carry an <span class="unv">unverified</span> tag until someone checks them by hand.</p></section>
 <section><h2 class="h2">Compiled league records</h2>
 <p>About {sum(1 for x in G if any(s_.get("compiled") for s_ in x.get("sources") or []))} games come from, or are backed up by, a set of season-by-season league schedule and results sheets covering 1903 to 2026 (Northern League and Section X, CVL and CVAC, Section VII). We don&rsquo;t know who compiled them. If you do, please tell us so we can thank them. The sheets cite the Plattsburgh Daily Press, Press-Republican, Watertown Daily Times, Ogdensburg Journal, Massena Observer, Syracuse Herald and Syracuse Post-Standard. Scores that come only from these sheets carry an <span class="unv">unverified</span> tag until checked against a newspaper.</p>
-<p>When the sheets and our earlier research disagree, or the sheets disagree with themselves, the game is marked <span class="disp">disputed</span> and its page shows every version with its source.</p></section>
+<p>When the sheets and our earlier research disagree, we use the compiled files if the earlier listing has no contemporary newspaper or game-film citation, and the game page notes what the site previously listed, with the source file named. If the earlier listing cites a contemporary newspaper or film, or a sheet disagrees with itself, the game is marked <span class="disp">disputed</span> and its page shows every version with its source, so a later review can settle it.</p></section>
 <section><h2 class="h2">Newspaper clippings</h2>
 <p>The <a href="../clippings.html">clippings archive</a> holds scans of All-Northern and All-NAC teams from 1937 to 1977, mostly from the Ogdensburg Journal and the Massena Observer. Each scan is credited to its paper, and the text is typed out. The honors they list appear on each season page as candidates until confirmed.</p></section>
 <section><h2 class="h2">Newspapers</h2><ul class="cols">{"".join(f"<li>{E(p)}</li>" for p in sorted(papers))}</ul></section>
@@ -598,8 +605,8 @@ def build(g: dict) -> None:
 <li>Clippings in the <a href="../clippings.html">clippings archive</a> come from personal scrapbooks. We show them cropped to the story about our teams, at reading size, credited to the paper, for non-commercial school history. A rights holder can have any clipping removed by emailing {CONTACT}.</li></ul></section>
 <section><h2 class="h2">How to read the data</h2>
 <ul class="facts"><li><span class="unv">unverified</span>: a score read by machine from an old scoreboard list, or found in only one secondary source.</li>
-<li><strong>Sources disagree</strong>: when two sources give different facts, we show both instead of picking one.</li>
-<li><span class="disp">disputed</span>: a game whose score, result or date differs between sources. The game page lists each version and where it came from.</li>
+<li><strong>Compiled files preferred</strong>: when the compiled league records and earlier research disagree and the earlier listing has no newspaper or film citation, the game shows the compiled value and a note of what the site previously listed.</li>
+<li><span class="disp">disputed</span>: a game whose score, result or date still differs between sources &mdash; usually because a newspaper or film backs the earlier listing, or a sheet disagrees with itself. The game page lists each version and where it came from.</li>
 <li>Where a season record is marked &ldquo;in games found so far&rdquo;, some games from that year are still missing.</li></ul></section>
 <section><h2 class="h2">Corrections and contributions</h2>
 <p>Have film, a program, a roster, a yearbook or photos? Spot a wrong score? <a href="{MAIL}">Contact us</a> at {CONTACT}.</p></section>
