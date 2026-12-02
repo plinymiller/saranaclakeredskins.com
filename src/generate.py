@@ -88,6 +88,7 @@ NAV = [
         ("football/index.html#scoreboard", "Football scoreboard", "Scores and newspaper write-ups"),
         ("football/players.html", "Football players", "Rosters, captains and honors"),
         ("clippings.html", "Newspaper clippings", "All-star teams and stories, by class year"),
+        ("football/5th-quarter.html", "The 5th Quarter", "How the away-game tailgate began"),
     ]),
     ("arts", "arts.html", "Arts", None),
     ("music", "music.html", "Music", [
@@ -463,6 +464,7 @@ def welcome_page() -> str:
       <span class="label">Saranac Lake High School</span>
       <h1>Welcome to the virtual home of the <em>Class of <span id="yrTitle"></span></em></h1>
       <p>We&rsquo;re in the process of building this site. Please pass on the site info to fellow classmates, and feel free to leave a message on the bulletin board below or search the directory for classmates.</p>
+      <p class="t-welcome-link"><strong>New:</strong> <a href="teachers/index.html">Teachers</a>, stories and photos of the teachers who shaped SLHS, for members.</p>
     </div>
     <div class="share">
       <span class="label">Pass it on</span>

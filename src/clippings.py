@@ -13,7 +13,7 @@ from urllib.parse import quote
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "src" / "clippings_data"
 OUT = ROOT / "clippings"
-CONTACT = "plinymiller@gmail.com"
+CONTACT = "brian@b-tuff.co"
 
 
 def E(s) -> str:
@@ -121,6 +121,7 @@ def build(g: dict) -> None:
     papers = sorted({c["paper"] for c in clips}, key=lambda p: (p.startswith("Unidentified"), p))
     sports = sorted({c["sport"] for c in clips})
     opt = lambda vals, fmt=str: "".join(f'<option value="{E(v)}">{E(fmt(v))}</option>' for v in vals)
+    crops_html = (DATA / "crops_section.html").read_text(encoding="utf-8")
     body = f"""<main id="main" class="wrap clip-main">
 <header class="pagehead"><span class="label">Newspaper clippings</span><h1>In the papers</h1>
 <p class="lede">Clippings about Saranac Lake High School teams, each with a scan you can zoom and the text typed out so you can search it. Every clipping is also filed under the season it covers and the classes that were in school that fall.</p></header>
@@ -139,6 +140,13 @@ def build(g: dict) -> None:
 <p class="sb-count" id="clip-count" aria-live="polite">{len(clips)} clippings</p>
 <ul class="clip-grid lg" id="clip-list">{"".join(card(c, "", "h2") for c in clips)}</ul>
 <p class="empty" id="clip-empty" hidden>No clippings match. Try another class year or decade, or <a href="#send">send us one</a>.</p>
+
+<div class="crops-sec" id="newly-found">
+<header class="pagehead"><p class="kicker">Newly found</p><h2 class="h2">Saranac Lake football in the papers, 1937&ndash;1977</h2>
+<p class="lede">Two sports pages from the <i>Ogdensburg Journal</i> (November 16, 1940 and November 6, 1969), plus eight All-Northern football clippings. The 1940 All-Northern team lists Doty of Saranac Lake at left tackle on the second team. The 1969 roster names John Sargent of Saranac Lake.</p>
+<p class="fine">Seven of the smaller clippings do not show a paper name, and their dates are estimated as November of each year.</p></header>
+{crops_html}
+</div>
 
 <section class="clip-send" id="send" aria-labelledby="send-h">
   <h2 class="h2" id="send-h">Send us a clipping</h2>
@@ -160,6 +168,11 @@ def build(g: dict) -> None:
 </main>"""
     html = head("Newspaper Clippings | Saranac Lake Redskins",
                 "Newspaper clippings about Saranac Lake High School teams: zoomable scans with typed-out text, filed by class year, sport and decade.").replace("</head>", css)
+    # Share card for the Facebook posts that link to /clippings.html
+    html = re.sub(r'<meta property="og:title" content="[^"]*">', '<meta property="og:title" content="Newly found: Saranac Lake football in the papers, 1937&ndash;1977">', html)
+    html = re.sub(r'<meta property="og:description" content="[^"]*">', '<meta property="og:description" content="Clippings from the Ogdensburg Journal and eight All-Northern football cuttings, 1937 to 1977. Send what you have to brian@b-tuff.co.">', html)
+    html = re.sub(r'<meta property="og:image" content="[^"]*">', '<meta property="og:image" content="https://saranaclakeredskins.com/assets/clippings/og-1200x630.png">', html)
+    html = re.sub(r'<meta property="og:image:alt" content="[^"]*">', '<meta property="og:image:alt" content="Newly found Saranac Lake football newspaper clippings, 1937 to 1977">', html)
     html += f'<body class="clips">\n{header("clippings")}\n{body}\n{footer()}\n<script src="assets/clippings.js?v=1" defer></script>\n</body>\n</html>\n'
     (ROOT / "clippings.html").write_text(html, encoding="utf-8")
 

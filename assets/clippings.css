@@ -107,3 +107,69 @@
   .fb .more-links{grid-template-columns:1fr}
   .clip-th{height:170px}
 }
+
+/* Story crops from the 1940 and 1969 Ogdensburg Journal pages plus eight small clippings (Dec 2026). Scoped so it cannot touch the archive cards. */
+/* Newspaper clippings page. Loads after site.css. */
+.crops-sec .contribute{margin:0 0 clamp(32px,5vw,56px)}
+.crops-sec .contribute .fine{font-size:.95rem;color:var(--muted);max-width:52ch;margin:0}
+.crops-sec .clip-story{margin:0 0 clamp(40px,6vw,72px);padding-top:clamp(20px,3vw,32px);border-top:2px solid var(--ink)}
+.crops-sec .clip-story h2{
+  font-family:var(--display);
+  font-weight:600;
+  font-size:clamp(1.8rem,3.4vw,2.6rem);
+  line-height:1.08;
+  letter-spacing:-.015em;
+  margin:0 0 .35em;
+  text-wrap:balance;
+}
+.crops-sec .clip-story header p{color:var(--ink-soft);max-width:52ch;margin:0 0 1.1em}
+.crops-sec .clip-full{margin:0;background:#FFFCF8;padding:14px 14px 16px;border:1px solid var(--line)}
+.crops-sec .clip-full .folio{display:block;width:100%;height:auto;margin:0 0 8px}
+.crops-sec .clip-full .clip-link{display:block}
+.crops-sec .clip-full img{display:block;width:100%;height:auto;background:#fff}
+.crops-sec .clip-full figcaption,.crops-sec .clip-small figcaption{margin:10px 0 0;display:flex;flex-direction:column;gap:2px}
+.crops-sec .clip-meta{
+  font-family:var(--label);
+  font-weight:600;
+  letter-spacing:.1em;
+  text-transform:uppercase;
+  font-size:.85rem;
+  color:var(--muted);
+}
+.crops-sec .clip-credit{font-size:.88rem;color:var(--muted)}
+.crops-sec .clip-smalls header{margin:0 0 1.2em}
+.crops-sec .clip-smalls h2{
+  font-family:var(--display);
+  font-weight:600;
+  font-size:clamp(1.8rem,3.4vw,2.6rem);
+  line-height:1.08;
+  letter-spacing:-.015em;
+  margin:0 0 .35em;
+  text-wrap:balance;
+}
+.crops-sec .clip-smalls header p{color:var(--ink-soft);max-width:52ch;margin:0}
+.crops-sec .clip-small-grid{
+  display:flex;
+  flex-wrap:wrap;
+  gap:28px 36px;
+  align-items:flex-start;
+  border-top:1px solid var(--line);
+  padding-top:28px;
+}
+.crops-sec .clip-small{margin:0;max-width:100%}
+.crops-sec .clip-small .clip-link{display:inline-block;max-width:100%}
+.crops-sec .clip-small img{
+  display:block;
+  width:auto;
+  height:auto;
+  max-width:100%;
+  background:#fff;
+  border:1px solid rgba(27,21,19,.12);
+  /* Native pixel size; do not upscale the small cuttings. */
+  image-rendering:auto;
+}
+.crops-sec .clip-small figcaption{max-width:36ch}
+.crops-sec .clip-small figcaption strong{font-family:var(--display);font-weight:600;font-size:1.05rem;color:var(--ink);letter-spacing:-.01em}
+.crops-sec .clip-link:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+.crops-sec .clip-meta,.crops-sec .clip-credit{padding:0;margin-top:0}
+.crops-sec .clip-credit{max-width:none}
