@@ -1,0 +1,63 @@
+/* Newspaper clippings page. Loads after site.css. */
+.clips-page .contribute{margin:0 0 clamp(32px,5vw,56px)}
+.clips-page .contribute .fine{font-size:.95rem;color:var(--muted);max-width:52ch;margin:0}
+.clip-story{margin:0 0 clamp(40px,6vw,72px);padding-top:clamp(20px,3vw,32px);border-top:2px solid var(--ink)}
+.clip-story h2{
+  font-family:var(--display);
+  font-weight:600;
+  font-size:clamp(1.8rem,3.4vw,2.6rem);
+  line-height:1.08;
+  letter-spacing:-.015em;
+  margin:0 0 .35em;
+  text-wrap:balance;
+}
+.clip-story header p{color:var(--ink-soft);max-width:52ch;margin:0 0 1.1em}
+.clip-full{margin:0;background:#FFFCF8;padding:14px 14px 16px;border:1px solid var(--line)}
+.clip-full .folio{display:block;width:100%;height:auto;margin:0 0 8px}
+.clip-full .clip-link{display:block}
+.clip-full img{display:block;width:100%;height:auto;background:#fff}
+.clip-full figcaption,
+.clip-small figcaption{margin:10px 0 0;display:flex;flex-direction:column;gap:2px}
+.clip-meta{
+  font-family:var(--label);
+  font-weight:600;
+  letter-spacing:.1em;
+  text-transform:uppercase;
+  font-size:.85rem;
+  color:var(--muted);
+}
+.clip-credit{font-size:.88rem;color:var(--muted)}
+.clip-smalls header{margin:0 0 1.2em}
+.clip-smalls h2{
+  font-family:var(--display);
+  font-weight:600;
+  font-size:clamp(1.8rem,3.4vw,2.6rem);
+  line-height:1.08;
+  letter-spacing:-.015em;
+  margin:0 0 .35em;
+  text-wrap:balance;
+}
+.clip-smalls header p{color:var(--ink-soft);max-width:52ch;margin:0}
+.clip-small-grid{
+  display:flex;
+  flex-wrap:wrap;
+  gap:28px 36px;
+  align-items:flex-start;
+  border-top:1px solid var(--line);
+  padding-top:28px;
+}
+.clip-small{margin:0;max-width:100%}
+.clip-small .clip-link{display:inline-block;max-width:100%}
+.clip-small img{
+  display:block;
+  width:auto;
+  height:auto;
+  max-width:100%;
+  background:#fff;
+  border:1px solid rgba(27,21,19,.12);
+  /* Native pixel size; do not upscale the small cuttings. */
+  image-rendering:auto;
+}
+.clip-small figcaption{max-width:36ch}
+.clip-small figcaption strong{font-family:var(--display);font-weight:600;font-size:1.05rem;color:var(--ink);letter-spacing:-.01em}
+.clip-link:focus-visible{outline:3px solid var(--red);outline-offset:3px}

@@ -187,6 +187,64 @@ a:hover{color:var(--red-deep);text-decoration-thickness:2px}
 .h-close h2{font-family:var(--display);font-weight:600;font-size:1.7rem;margin:0 0 .4em}
 .h-close p{color:var(--ink-soft);max-width:52ch}
 
+
+/* ---------- Home lead: newly found football clippings ---------- */
+.h-lead{
+  background:#F7F3EF;
+  color:var(--ink);
+  border-top:3px solid var(--red);
+  border-bottom:1px solid var(--line);
+  display:grid;
+  align-items:stretch;
+}
+@media (min-width:900px){
+  .h-lead{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}
+}
+.h-lead-img{margin:0;position:relative;background:#FFFCF8;padding:18px 18px 16px;display:flex;flex-direction:column;gap:14px;min-height:0;height:100%}
+.h-lead-img .clip{margin:0;flex:0 1 auto}
+.h-lead-img .folio{display:block;width:100%;height:auto;margin:0 0 8px}
+.h-lead-img .scan{display:block;width:100%;height:auto;object-fit:cover;object-position:top;background:#fff;border:1px solid rgba(27,21,19,.12)}
+.h-lead-img .scan.teaser-1940{aspect-ratio:2400/1091}
+.h-lead-img .scan.teaser-1969{aspect-ratio:2000/414}
+.h-lead-img figcaption{
+  margin:8px 0 0;
+  font-family:var(--label);
+  font-weight:600;
+  letter-spacing:.1em;
+  text-transform:uppercase;
+  font-size:.85rem;
+  color:var(--muted);
+}
+.h-lead-copy{padding:clamp(28px,5vw,72px) var(--gutter);align-self:center}
+@media (min-width:900px){.h-lead-copy{padding-left:clamp(28px,4vw,64px);max-width:640px}}
+.h-lead .kicker{color:var(--red)}
+.h-lead h2{
+  font-family:var(--display);
+  font-weight:600;
+  font-size:clamp(2.1rem,4.4vw,3.4rem);
+  line-height:1.02;
+  letter-spacing:-.02em;
+  margin:0 0 .4em;
+  color:var(--ink);
+  text-wrap:balance;
+}
+.h-lead p{color:var(--ink-soft);max-width:50ch}
+.h-lead .lead-cta{margin:1.1em 0 0}
+.h-lead .email{
+  font-weight:700;
+  color:var(--ink);
+  text-decoration-thickness:1px;
+  text-underline-offset:.18em;
+}
+.h-lead .email:hover{color:var(--red-deep)}
+.h-lead .fine{
+  font-size:.92rem;
+  color:var(--muted);
+  max-width:52ch;
+  margin:.9em 0 1.2em;
+}
+.h-lead .links{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:4px}
+
 /* ---------- Inner pages ---------- */
 .wrap{max-width:var(--max)}
 .pagehead{padding:clamp(8px,2vw,20px) 0 clamp(20px,3vw,34px);margin:0 0 clamp(24px,4vw,44px);border-bottom:1px solid var(--line)}
