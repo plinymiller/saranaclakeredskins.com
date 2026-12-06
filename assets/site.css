@@ -368,3 +368,5 @@ body .title-chip{background:var(--red);color:#fff!important}
 a.pm-btuff-company { display: inline-flex; align-items: center; gap: 0.28em; }
 a.pm-btuff-company .btuff-logo { display: block; height: 0.475em; width: auto; }
 .site-foot .credit a.pm-btuff-company { display: inline-flex; }
+
+.site-foot .credit .copy { font: inherit; color: inherit; letter-spacing: inherit; text-transform: inherit; white-space: nowrap; text-decoration: none; }

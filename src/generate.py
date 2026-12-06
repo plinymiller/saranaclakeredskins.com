@@ -166,7 +166,7 @@ def footer(logo_notice: bool = False) -> str:
   </div>
   <div class="foot-base">
     <p>Questions, corrections, or to have your account and details removed: <a href="contact.html">contact us</a>.</p>
-    <p class="credit">{CREDIT} &middot; <span class="pm-loc">Shelburne, VT</span></p>{notice}
+    <p class="credit">{CREDIT} &middot; <span class="copy">&copy; 2026 B-Tuff LLC</span> &middot; <span class="pm-loc">Shelburne, VT</span></p>{notice}
   </div>
 </footer>
 """
