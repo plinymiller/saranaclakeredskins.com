@@ -5,7 +5,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 CONTACT = "plinymiller@gmail.com"
 MAIL = "mailto:plinymiller@gmail.com?subject=Saranac%20Lake%20alumni%20site"
-CREDIT = "a <a href=\"https://plinymiller.com\" target=\"_blank\" rel=\"noopener\">plinymiller design</a> \u2013 a <a href=\"https://b-tuff.co\" target=\"_blank\" rel=\"noopener\">B-Tuff Company</a>"
+CREDIT = ("<a href=\"https://plinymiller.com/\" target=\"_blank\" rel=\"noopener\">Pliny Miller Design</a> · a <a class=\"pm-btuff-company\" href=\"https://b-tuff.co/\" target=\"_blank\" rel=\"noopener\" aria-label=\"B-Tuff Company\"><img class=\"btuff-logo\" src=\"/btuff-logo-maroon.svg\" alt=\"B-Tuff\" width=\"69\" height=\"8\"> company</a>")
 KOFI = "https://ko-fi.com/plinymiller"
 SUPPORT_BLURB = "This site is a volunteer labor of love. Contributions help cover web hosting, the domain, and upkeep \u2014 nothing more. This site is not a nonprofit, and contributions are not tax-deductible."
 FIRST, LAST = 1890, 2000
@@ -166,7 +166,7 @@ def footer(logo_notice: bool = False) -> str:
   </div>
   <div class="foot-base">
     <p>Questions, corrections, or to have your account and details removed: <a href="contact.html">contact us</a>.</p>
-    <p class="credit">{CREDIT}</p>{notice}
+    <p class="credit">{CREDIT} &middot; <span class="pm-loc">Shelburne, VT</span></p>{notice}
   </div>
 </footer>
 """

@@ -364,3 +364,7 @@ body .title-chip{background:var(--red);color:#fff!important}
 .has-sub>.nav-a{padding-right:2px}
 @media (max-width:480px){.figures div{padding-right:12px;margin-right:12px}.figures dd{font-size:2rem}.figures dt{font-size:.74rem;letter-spacing:.08em}}
 .pm-loc{white-space:nowrap}
+
+a.pm-btuff-company { display: inline-flex; align-items: center; gap: 0.28em; }
+a.pm-btuff-company .btuff-logo { display: block; height: 0.475em; width: auto; }
+.site-foot .credit a.pm-btuff-company { display: inline-flex; }
